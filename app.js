@@ -1,4 +1,4 @@
-import { NAMES, THE, ZONES } from './countries.js?7261d6a3';
+import { NAMES, THE, ZONES } from './countries.js?17f8de67';
 const ROOT = new URL('./', import.meta.url), $ = s => document.querySelector(s), stage = $('#stage'), LENGTH = 10, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const keep = (k, v) => { try { return v === undefined ? localStorage.getItem('clicktest.' + k) : localStorage.setItem('clicktest.' + k, v); } catch { return null; } };
 const the = c => (THE.includes(c) ? 'the ' : '') + NAMES[c], The = c => { const s = the(c); return s[0].toUpperCase() + s.slice(1); }, rate = n => (n / LENGTH).toFixed(1);
@@ -54,7 +54,7 @@ function hit(x, y) {
 function finish() {
   cancelAnimationFrame(ticking); const old = best(), mine = rate(count); if (count > old) keep('best', count); number.textContent = mine; line.textContent = `clicks a second for ${the(country)}`;
   const same = rival?.c === country, theirs = rival && rate(rival.n); $('#verdict').textContent = rival ? count > rival.n ? `You beat ${same ? 'your friend' : the(rival.c)}, who got ${theirs}` : count < rival.n ? `${same ? 'Your friend is' : The(rival.c) + ' is'} still faster, with ${theirs}` : 'A draw. Somebody has to break it' : count > old && old ? `A new best. Before it was ${rate(old)}` : old ? `Your best is ${rate(Math.max(old, count))}` : `${count} clicks in 10 seconds`;
-  $('#share').textContent = rival ? 'Send it back' : 'Challenge a friend'; $('#war').href = `https://countryclickwar.com/i/${country}`;
+  $('#share').textContent = rival ? 'Send it back' : 'Challenge a friend'; $('#war').href = `https://countryclickwar.com/i/${country}?from=clicktest`;
   const end = $('.at-end'); end.classList.add('wait'); setTimeout(() => end.classList.remove('wait'), 1100); // people are still hammering when the time is up
   state('end');
 }
